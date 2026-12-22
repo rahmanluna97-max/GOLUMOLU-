@@ -1,0 +1,699 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEEPMO | Our Little Universe</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=Space+Mono&display=swap');
+
+:root{
+ --bg:#080710;
+ --panel:#14111e;
+ --panel2:#1c1728;
+ --wine:#742442;
+ --rose:#e5a1bd;
+ --purple:#9d8bdc;
+ --blue:#91b9ed;
+ --gold:#e7ca94;
+ --text:#f6eff8;
+ --muted:#aaa0b2;
+ --border:#ffffff17;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);color:var(--text);
+ font-family:Inter,sans-serif;overflow-x:hidden;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-3;pointer-events:none}
+.glow{
+ position:fixed;width:450px;height:450px;
+ filter:blur(140px);opacity:.14;z-index:-2;pointer-events:none
+}
+.glow.a{background:#922d5e;top:-200px;left:-180px}
+.glow.b{background:#574b9e;bottom:-200px;right:-160px}
+
+nav{
+ position:sticky;top:0;z-index:100;
+ display:flex;justify-content:space-between;align-items:center;
+ gap:20px;padding:16px 5%;
+ background:#090710ed;backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--border);
+}
+.brand{font-family:'Cormorant Garamond';font-size:29px;letter-spacing:5px;color:var(--rose)}
+.links{display:flex;gap:17px;flex-wrap:wrap}
+.links a{font-size:10px;letter-spacing:1px;color:#c9bdce}
+.links a:hover{color:var(--rose)}
+section{padding:85px 7%;scroll-margin-top:60px}
+.hero{
+ min-height:90vh;display:flex;align-items:center;justify-content:center;
+ flex-direction:column;text-align:center;position:relative;overflow:hidden
+}
+.hero h1{
+ font-family:'Cormorant Garamond';font-size:clamp(70px,15vw,150px);
+ letter-spacing:10px;font-weight:400;
+ background:linear-gradient(120deg,#fff,#e5a1bd,#a79de7);
+ color:transparent;background-clip:text;
+ animation:titleGlow 5s infinite alternate;
+}
+@keyframes titleGlow{to{filter:drop-shadow(0 0 35px #bd7da7)}}
+.kicker{font-size:10px;letter-spacing:5px;color:var(--rose)}
+.hero p{max-width:540px;color:#b9aebe;font-size:13px;line-height:2}
+.heroButtons{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:27px}
+.btn{
+ border:1px solid #b77a9b77;background:#542039;color:white;
+ padding:12px 19px;border-radius:30px;font-size:10px;
+ letter-spacing:1px;transition:.25s;
+}
+.btn:hover{transform:translateY(-3px);background:#883b5c}
+.btn.alt{background:#171324;border-color:#9385c577}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.moon{
+ width:100px;height:100px;border-radius:50%;margin:0 0 28px;
+ background:radial-gradient(circle at 35% 30%,#fff,#c7c8e7 50%,#8b91b9);
+ box-shadow:0 0 40px #b9c8ff88,0 0 100px #aaa5ff33;
+ animation:moonFloat 5s ease-in-out infinite;
+}
+@keyframes moonFloat{50%{transform:translateY(-12px)}}
+.heading{text-align:center;margin-bottom:38px}
+.heading h2{font:400 clamp(39px,6vw,61px) 'Cormorant Garamond';margin:9px}
+.heading p{font-size:12px;color:var(--muted);line-height:1.8}
+.panel{
+ background:linear-gradient(145deg,#1c1728ee,#100d18ee);
+ border:1px solid var(--border);border-radius:19px;
+ padding:24px;box-shadow:0 20px 65px #0005;
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.small{font-size:12px;color:var(--muted);line-height:1.8}
+.profile{text-align:center}
+.avatar{
+ width:110px;height:110px;border-radius:50%;
+ margin:0 auto 15px;display:grid;place-items:center;font-size:45px;
+ background:linear-gradient(140deg,#58253f,#302c50);
+ border:2px solid #ce94b366;box-shadow:0 0 30px #b67da533;
+}
+.profile h3{font:30px 'Cormorant Garamond'}
+.profile p{font-size:12px;color:var(--muted);line-height:1.8;margin-top:8px}
+
+/* SKY */
+.sky{
+ position:relative;height:490px;overflow:hidden;border-radius:23px;
+ border:1px solid var(--border);
+ background:linear-gradient(#090c20,#1a193a 55%,#633b5b);
+ transition:background 1s;
+}
+.skyMoon{
+ position:absolute;right:15%;top:60px;width:100px;height:100px;
+ border-radius:50%;background:#f5edda;
+ box-shadow:0 0 40px #fff5d6,0 0 100px #fff4b655;
+}
+.skyMoon:after{
+ content:"";position:absolute;width:95px;height:95px;
+ border-radius:50%;background:#16172e;left:24px;top:-7px;
+ opacity:.45
+}
+.cloud{
+ position:absolute;font-size:60px;opacity:.2;
+ animation:cloud 40s linear infinite
+}
+@keyframes cloud{to{transform:translateX(800px)}}
+.cloud.one{top:150px;left:-100px}
+.cloud.two{top:250px;left:55%;animation-duration:55s}
+.skyGround{
+ position:absolute;bottom:-115px;left:-10%;width:120%;height:240px;
+ border-radius:50% 50% 0 0;background:linear-gradient(120deg,#14182f,#472a48);
+}
+.skyText{position:absolute;bottom:25px;left:25px;font:30px 'Cormorant Garamond'}
+.shooting{
+ position:absolute;width:100px;height:2px;
+ background:linear-gradient(90deg,#fff,transparent);
+ transform:rotate(-35deg);animation:shoot 1.7s forwards;
+}
+@keyframes shoot{to{transform:translate(-260px,190px) rotate(-35deg);opacity:0}}
+.skyButtons{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:15px}
+
+/* GARDEN */
+.garden{
+ height:400px;position:relative;overflow:hidden;border-radius:23px;
+ background:linear-gradient(#11182c,#25334a 65%,#152238);
+ display:flex;align-items:center;justify-content:center;
+}
+.pond{
+ position:absolute;bottom:0;height:38%;width:100%;
+ background:linear-gradient(#465c79,#172638);
+ border-top:1px solid #d0e2ff44;
+}
+.pond:after{
+ content:"";position:absolute;inset:0;
+ background:repeating-linear-gradient(0deg,transparent 0 16px,#b9d6ff12 17px 18px);
+}
+.lotus{font-size:105px;z-index:3;cursor:pointer;position:relative;
+ filter:drop-shadow(0 0 22px #ff9bc9);animation:lotus 3s ease-in-out infinite}
+@keyframes lotus{50%{transform:translateY(-12px) rotate(4deg)}}
+.lotus.bloom{animation:bloom .7s ease}
+@keyframes bloom{50%{transform:scale(1.5) rotate(15deg)}}
+.firefly{
+ position:absolute;width:5px;height:5px;border-radius:50%;
+ background:#fff3a7;box-shadow:0 0 12px #fff3a7;
+ animation:fly 3s ease-in-out infinite alternate;
+}
+@keyframes fly{to{transform:translate(25px,-45px);opacity:.2}}
+.ripple{
+ position:absolute;z-index:4;top:75%;left:50%;
+ width:25px;height:12px;border:1px solid #d5dfff;
+ border-radius:50%;transform:translate(-50%,-50%);
+ animation:ripple 1.5s forwards
+}
+@keyframes ripple{to{width:260px;height:90px;opacity:0}}
+.petal{
+ position:absolute;z-index:5;pointer-events:none;
+ animation:petal 2.5s ease-out forwards
+}
+@keyframes petal{to{transform:translate(var(--x),var(--y)) rotate(300deg);opacity:0}}
+
+/* MUAY THAI ARENA */
+.arena{
+ position:relative;height:370px;overflow:hidden;border-radius:15px;
+ background:linear-gradient(180deg,#151522,#252335);
+ border:7px solid #9d466d;
+ box-shadow:inset 0 0 0 6px #e4b1c5;
+}
+.arena:after{
+ content:"";position:absolute;bottom:0;left:0;width:100%;height:26%;
+ background:repeating-linear-gradient(90deg,#29243b 0 70px,#312a44 71px 72px);
+ border-top:4px solid #e2b1c6;
+}
+.ringRope{
+ position:absolute;z-index:2;left:0;width:100%;height:5px;
+ background:linear-gradient(90deg,#e8c5d0,#aa5277,#e8c5d0);
+ box-shadow:0 0 8px #f2b6d5;
+}
+.ringRope.r1{top:24%}.ringRope.r2{top:48%}.ringRope.r3{top:72%}
+.fighter{
+ position:absolute;z-index:3;bottom:70px;left:27%;
+ font-size:90px;transform-origin:bottom center;
+ filter:drop-shadow(0 10px 8px #000);
+}
+.fighter.punch{animation:punch .5s ease}
+.fighter.kick{animation:kick .7s ease}
+@keyframes punch{40%{transform:translateX(35px) rotate(-12deg) scale(1.1)}}
+@keyframes kick{40%{transform:translateX(25px) rotate(-25deg) scale(1.1)}}
+.bag{
+ position:absolute;z-index:3;right:18%;top:15%;
+ font-size:75px;transform-origin:top center
+}
+.bag.swing{animation:swing .7s ease}
+@keyframes swing{30%{transform:rotate(30deg)}65%{transform:rotate(-17deg)}}
+.arenaLabel{
+ position:absolute;z-index:4;top:12px;left:15px;
+ font-size:9px;letter-spacing:3px;color:#e8b2c8
+}
+.arenaControls{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}
+.conorCard{
+ display:flex;gap:20px;align-items:center;flex-wrap:wrap;
+}
+.conorArt{
+ width:125px;height:150px;border-radius:15px;
+ display:grid;place-items:center;font-size:68px;
+ background:linear-gradient(145deg,#3b2738,#20283d);
+ border:1px solid #b77a9b55;
+}
+.conorCard h3{font:30px 'Cormorant Garamond'}
+.timer{font:43px 'Space Mono';margin:12px 0;color:var(--rose)}
+.ropeJump{font-size:65px;text-align:center;animation:jump .9s infinite ease-in-out}
+@keyframes jump{50%{transform:translateY(-20px)}}
+
+/* CODING */
+.codebox{
+ background:#080b12;border:1px solid #313043;
+ border-radius:12px;overflow:hidden;
+}
+.codehead{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:12px 15px;background:#181624;font-size:11px;color:#cbbbd4;
+}
+.codebox textarea{
+ width:100%;height:190px;resize:vertical;border:0;
+ background:#080b12;color:#c7e6d1;
+ padding:17px;font:12px/1.8 'Space Mono',monospace;
+ outline:none;margin:0;border-radius:0;
+}
+.output{
+ min-height:55px;padding:15px;background:#0d1119;
+ color:#b5d7c1;font:12px 'Space Mono';white-space:pre-wrap;
+ border-top:1px solid #ffffff12;
+}
+.codeTabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+
+/* INPUTS */
+textarea,input{
+ width:100%;background:#0c0a13;color:white;
+ border:1px solid #ffffff22;border-radius:10px;
+ padding:13px;margin:8px 0;outline:none;
+}
+textarea{min-height:105px;resize:vertical}
+.memoryItem{
+ background:#ffffff09;padding:13px;border-radius:10px;
+ margin-top:10px;font-size:12px;line-height:1.7;
+ border:1px solid var(--border);overflow-wrap:anywhere
+}
+.question{font:26px 'Cormorant Garamond';margin:22px 0}
+footer{text-align:center;padding:45px;color:#9a8da1;font-size:10px;letter-spacing:3px}
+@media(max-width:650px){
+ nav{align-items:flex-start;flex-direction:column}
+ .links{gap:11px}
+ section{padding:65px 5%}
+ .sky{height:410px}
+ .fighter{left:15%;font-size:76px}
+ .bag{right:10%}
+}
+</style>
+</head>
+
+<body>
+<canvas id="stars"></canvas>
+<div class="glow a"></div><div class="glow b"></div>
+
+<nav>
+ <div class="brand">DEEPMO.</div>
+ <div class="links">
+  <a href="#home">HOME</a>
+  <a href="#profiles">PROFILES</a>
+  <a href="#sky">SKY</a>
+  <a href="#garden">LOTUS</a>
+  <a href="#arena">MUAY THAI</a>
+  <a href="#coding">CODING</a>
+  <a href="#memories">MEMORIES</a>
+ </div>
+</nav>
+
+<section class="hero" id="home">
+ <div class="moon"></div>
+ <div class="kicker">A PRIVATE LITTLE UNIVERSE</div>
+ <h1>DEEPMO</h1>
+ <p>A universe made of moonlight, code, ambition, memories and little things that matter.</p>
+ <div class="heroButtons">
+  <a href="#sky" class="btn">EXPLORE THE SKY</a>
+  <a href="#arena" class="btn alt">ENTER THE ARENA</a>
+ </div>
+</section>
+
+<section id="profiles">
+ <div class="heading">
+  <div class="kicker">TWO WORLDS</div>
+  <h2>Meet The Souls</h2>
+  <p>Two personalities. One creative universe.</p>
+ </div>
+ <div class="grid">
+  <div class="panel profile">
+   <div class="avatar">🌙</div>
+   <h3>LUMO</h3>
+   <p>Moonlight, imagination, thoughtful words and a thousand little ideas.</p>
+  </div>
+  <div class="panel profile">
+   <div class="avatar">🥊</div>
+   <h3>DEEP</h3>
+   <p>Discipline, ambition, coding, training and dreams worth chasing.</p>
+  </div>
+ </div>
+</section>
+
+<section id="sky">
+ <div class="heading">
+  <div class="kicker">ABOVE EVERYTHING</div>
+  <h2>The Virtual Sky</h2>
+  <p>Explore the galaxy. Change the atmosphere.</p>
+ </div>
+ <div class="sky" id="skyBox">
+  <div class="skyMoon"></div>
+  <div class="cloud one">☁️</div>
+  <div class="cloud two">☁️</div>
+  <div class="skyGround"></div>
+  <div class="skyText">Somewhere under the same sky...</div>
+ </div>
+ <div class="skyButtons">
+  <button class="btn" onclick="shootStar()">SHOOTING STAR ✦</button>
+  <button class="btn alt" onclick="changeSky()">CHANGE SKY</button>
+  <button class="btn alt" onclick="toggleStars()">TOGGLE STARS</button>
+ </div>
+</section>
+
+<section id="garden">
+ <div class="heading">
+  <div class="kicker">A PLACE OF PEACE</div>
+  <h2>Lotus Garden</h2>
+  <p>Tap the lotus and let the garden bloom.</p>
+ </div>
+ <div class="garden" id="garden">
+  <div class="pond"></div>
+  <div class="lotus" id="lotus" onclick="bloomLotus()">🪷</div>
+ </div>
+ <p class="small" style="text-align:center;margin-top:15px">Interactive lotus • Floating petals • Water ripples • Fireflies</p>
+</section>
+
+<section id="arena">
+ <div class="heading">
+  <div class="kicker">THE FIGHTER'S CORNER</div>
+  <h2>Muay Thai Arena</h2>
+  <p>Focus. Discipline. Respect. Every session starts with a choice.</p>
+ </div>
+ <div class="panel">
+  <div class="arena">
+   <div class="arenaLabel">DEEPMO FIGHT CLUB • TRAINING MODE</div>
+   <div class="ringRope r1"></div>
+   <div class="ringRope r2"></div>
+   <div class="ringRope r3"></div>
+   <div class="fighter" id="fighter">🥊</div>
+   <div class="bag" id="bag">🥊</div>
+  </div>
+  <div class="arenaControls">
+   <button class="btn" onclick="moveFighter('punch')">PUNCH EFFECT</button>
+   <button class="btn" onclick="moveFighter('kick')">KICK EFFECT</button>
+   <button class="btn alt" onclick="swingBag()">BAG SWING</button>
+  </div>
+  <p class="small" style="margin-top:13px">Visual-only animations. This is not a real fighting technique tutorial.</p>
+ </div>
+
+ <div class="grid" style="margin-top:20px">
+  <div class="panel">
+   <h3 style="font:29px 'Cormorant Garamond'">Training Timer</h3>
+   <div class="timer" id="timer">00:00</div>
+   <div class="arenaControls">
+    <button class="btn" onclick="startTimer()">START</button>
+    <button class="btn alt" onclick="pauseTimer()">PAUSE</button>
+    <button class="btn alt" onclick="resetTimer()">RESET</button>
+   </div>
+   <p class="small" id="timerStatus">Ready to begin.</p>
+  </div>
+  <div class="panel">
+   <h3 style="font:29px 'Cormorant Garamond'">Jump Rope Corner</h3>
+   <div class="ropeJump">🏃</div>
+   <p class="small" style="text-align:center">A little animated training corner.</p>
+  </div>
+ </div>
+
+ <div class="panel" style="margin-top:20px">
+  <div class="conorCard">
+   <div class="conorArt">🥊</div>
+   <div>
+    <div class="kicker">FIGHTER SPOTLIGHT</div>
+    <h3>Conor McGregor</h3>
+    <p class="small">A spotlight dedicated to the famous MMA fighter. Explore his career, mindset and sporting highlights.</p>
+    <a class="btn alt" style="display:inline-block;margin-top:12px" href="https://en.wikipedia.org/wiki/Conor_McGregor" target="_blank">EXPLORE PROFILE ↗</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="coding">
+ <div class="heading">
+  <div class="kicker">BUILD SOMETHING</div>
+  <h2>Code Laboratory</h2>
+  <p>Java and Python coding corner with editable examples.</p>
+ </div>
+ <div class="panel">
+  <div class="codeTabs">
+   <button class="btn" onclick="showCode('java')">JAVA</button>
+   <button class="btn alt" onclick="showCode('python')">PYTHON</button>
+  </div>
+  <div class="codebox">
+   <div class="codehead">
+    <span id="language">Java.java</span>
+    <span>EDITABLE CODE</span>
+   </div>
+   <textarea id="code" spellcheck="false">public class Main {
+    public static void main(String[] args) {
+        System.out.println("Welcome to DEEPMO!");
+        System.out.println("Keep learning.");
+    }
+}</textarea>
+   <div class="output" id="output">Output will appear here.</div>
+  </div>
+  <div class="arenaControls">
+   <button class="btn" onclick="runCode()">RUN DEMO</button>
+   <button class="btn alt" onclick="resetCode()">RESET EXAMPLE</button>
+  </div>
+  <p class="small" style="margin-top:14px">Demo runner: shows example output locally. It does not compile or execute arbitrary Java/Python code. For real execution, use a trusted coding environment.</p>
+ </div>
+ <div class="grid" style="margin-top:20px">
+  <div class="panel">
+   <h3 style="font:27px 'Cormorant Garamond'">Java Challenge</h3>
+   <p class="small">Create a class named Student and print your favourite subject.</p>
+  </div>
+  <div class="panel">
+   <h3 style="font:27px 'Cormorant Garamond'">Python Challenge</h3>
+   <p class="small">Create a variable named dream and display its value.</p>
+  </div>
+ </div>
+</section>
+
+<section id="favourites">
+ <div class="heading">
+  <div class="kicker">PERSONAL CORNER</div>
+  <h2>Favourite Things</h2>
+  <p>Things, ideas and interests worth keeping.</p>
+ </div>
+ <div class="grid">
+  <div class="panel"><h3>🌙 Moon</h3><p class="small">A little moonlight for quiet nights.</p></div>
+  <div class="panel"><h3>🥊 Muay Thai</h3><p class="small">A world of training and discipline.</p></div>
+  <div class="panel"><h3>💻 Coding</h3><p class="small">Java, Python and building ideas.</p></div>
+  <div class="panel"><h3>🪷 Lotus</h3><p class="small">A peaceful garden under the stars.</p></div>
+ </div>
+</section>
+
+<section id="memories">
+ <div class="heading">
+  <div class="kicker">KEEP THE MOMENTS</div>
+  <h2>Letters & Memories</h2>
+  <p>Write your thoughts and keep them in this browser.</p>
+ </div>
+ <div class="grid">
+  <div class="panel">
+   <h3 style="font:28px 'Cormorant Garamond'">Letters</h3>
+   <textarea id="letter" placeholder="Write a letter..."></textarea>
+   <button class="btn" onclick="saveNote('letter','letters')">SAVE LETTER</button>
+   <div id="letters"></div>
+  </div>
+  <div class="panel">
+   <h3 style="font:28px 'Cormorant Garamond'">Memories</h3>
+   <textarea id="memory" placeholder="Write a memory..."></textarea>
+   <button class="btn" onclick="saveNote('memory','memories')">SAVE MEMORY</button>
+   <div id="memories"></div>
+  </div>
+ </div>
+</section>
+
+<section id="games">
+ <div class="heading">
+  <div class="kicker">PLAY TOGETHER</div>
+  <h2>Little Games</h2>
+  <p>Questions for two curious minds.</p>
+ </div>
+ <div class="grid">
+  <div class="panel">
+   <h3 style="font:28px 'Cormorant Garamond'">This or That</h3>
+   <div class="question" id="choice">Moon 🌙 or Stars ✨?</div>
+   <button class="btn" onclick="nextChoice()">NEXT</button>
+  </div>
+  <div class="panel">
+   <h3 style="font:28px 'Cormorant Garamond'">Truth Question</h3>
+   <div class="question" id="truth">What's your biggest dream?</div>
+   <button class="btn" onclick="nextTruth()">NEXT</button>
+  </div>
+  <div class="panel">
+   <h3 style="font:28px 'Cormorant Garamond'">Memory Quiz</h3>
+   <div class="question" id="quiz">Which section has the glowing lotus?</div>
+   <button class="btn" onclick="answerQuiz()">ANSWER</button>
+   <p class="small" id="quizResult"></p>
+  </div>
+ </div>
+</section>
+
+<footer>
+DEEPMO • OUR LITTLE UNIVERSE
+<p style="margin-top:12px">Made of moonlight, code and memories.</p>
+</footer>
+
+<script>
+// STARFIELD
+const canvas=document.getElementById('stars');
+const ctx=canvas.getContext('2d');
+let stars=[],starsVisible=true;
+function resize(){
+ canvas.width=innerWidth;canvas.height=innerHeight;
+ stars=Array.from({length:Math.min(200,Math.floor(innerWidth/4))},()=>({
+  x:Math.random()*canvas.width,y:Math.random()*canvas.height,
+  r:Math.random()*1.5+.3,a:Math.random(),speed:Math.random()*.015+.004
+ }));
+}
+resize();addEventListener('resize',resize);
+function renderStars(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ if(starsVisible)stars.forEach(s=>{
+  s.a+=s.speed;
+  ctx.globalAlpha=.25+Math.abs(Math.sin(s.a))*.75;
+  ctx.fillStyle='#fff';ctx.beginPath();
+  ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();
+ });
+ ctx.globalAlpha=1;requestAnimationFrame(renderStars);
+}
+renderStars();
+function toggleStars(){starsVisible=!starsVisible}
+
+// SKY
+function shootStar(){
+ const sky=document.getElementById('skyBox');
+ const s=document.createElement('div');s.className='shooting';
+ s.style.left=(25+Math.random()*65)+'%';
+ s.style.top=(10+Math.random()*40)+'%';
+ sky.appendChild(s);setTimeout(()=>s.remove(),1800);
+}
+const skyColors=[
+ 'linear-gradient(#090c20,#1a193a 55%,#633b5b)',
+ 'linear-gradient(#17152c,#62405c 55%,#ba7182)',
+ 'linear-gradient(#071a2a,#1d526b 55%,#718a9c)',
+ 'linear-gradient(#080b1b,#18294b 55%,#263c63)',
+ 'linear-gradient(#090710,#302044 55%,#64374d)'
+];
+let skyIndex=0;
+function changeSky(){
+ skyIndex=(skyIndex+1)%skyColors.length;
+ document.getElementById('skyBox').style.background=skyColors[skyIndex];
+}
+
+// GARDEN
+const garden=document.getElementById('garden');
+for(let i=0;i<25;i++){
+ const f=document.createElement('span');f.className='firefly';
+ f.style.left=Math.random()*100+'%';
+ f.style.top=Math.random()*90+'%';
+ f.style.animationDelay=Math.random()*4+'s';
+ garden.appendChild(f);
+}
+function bloomLotus(){
+ const lotus=document.getElementById('lotus');
+ lotus.classList.remove('bloom');void lotus.offsetWidth;lotus.classList.add('bloom');
+ const ripple=document.createElement('div');ripple.className='ripple';
+ garden.appendChild(ripple);setTimeout(()=>ripple.remove(),1600);
+ for(let i=0;i<18;i++){
+  const p=document.createElement('span');p.className='petal';
+  p.textContent='🌸';p.style.left='50%';p.style.top='58%';
+  p.style.setProperty('--x',(Math.random()*350-175)+'px');
+  p.style.setProperty('--y',(Math.random()*-260-30)+'px');
+  garden.appendChild(p);setTimeout(()=>p.remove(),2600);
+ }
+}
+
+// FIGHTER VISUALS
+function moveFighter(type){
+ const f=document.getElementById('fighter');
+ f.classList.remove('punch','kick');void f.offsetWidth;
+ f.classList.add(type);
+ setTimeout(()=>f.classList.remove(type),800);
+}
+function swingBag(){
+ const b=document.getElementById('bag');
+ b.classList.remove('swing');void b.offsetWidth;
+ b.classList.add('swing');
+ setTimeout(()=>b.classList.remove('swing'),800);
+}
+
+// TIMER
+let seconds=0,interval=null;
+function updateTimer(){
+ document.getElementById('timer').textContent=
+ String(Math.floor(seconds/60)).padStart(2,'0')+':'+
+ String(seconds%60).padStart(2,'0');
+}
+function startTimer(){
+ if(interval)return;
+ document.getElementById('timerStatus').textContent='Timer running.';
+ interval=setInterval(()=>{seconds++;updateTimer()},1000);
+}
+function pauseTimer(){
+ clearInterval(interval);interval=null;
+ document.getElementById('timerStatus').textContent='Timer paused.';
+}
+function resetTimer(){
+ pauseTimer();seconds=0;updateTimer();
+ document.getElementById('timerStatus').textContent='Ready to begin.';
+}
+
+// JAVA + PYTHON PLAYGROUND DEMO
+const examples={
+ java:{
+  name:'Main.java',
+  code:`public class Main {
+    public static void main(String[] args) {
+        System.out.println("Welcome to DEEPMO!");
+        System.out.println("Keep learning.");
+    }
+}`,
+  output:'Welcome to DEEPMO!\\nKeep learning.'
+ },
+ python:{
+  name:'main.py',
+  code:`name = "DEEPMO"
+print("Welcome to", name)
+print("Keep learning.")`,
+  output:'Welcome to DEEPMO\\nKeep learning.'
+ }
+};
+let currentLanguage='java';
+function showCode(lang){
+ currentLanguage=lang;
+ document.getElementById('language').textContent=examples[lang].name;
+ document.getElementById('code').value=examples[lang].code;
+ document.getElementById('output').textContent='Example output will appear here.';
+}
+function runCode(){
+ document.getElementById('output').textContent=
+ 'Demo output (example):\\n'+examples[currentLanguage].output;
+}
+function resetCode(){showCode(currentLanguage)}
+
+// LOCAL NOTES
+function saveNote(inputId,outputId){
+ const input=document.getElementById(inputId);
+ const value=input.value.trim();
+ if(!value){alert('Write something first.');return}
+ const item=document.createElement('div');item.className='memoryItem';
+ item.textContent=value;
+ document.getElementById(outputId).prepend(item);
+ input.value='';
+}
+
+// GAMES
+const choices=[
+ 'Moon 🌙 or Stars ✨?',
+ 'Rain 🌧️ or Snow ❄️?',
+ 'Ocean 🌊 or Mountains 🏔️?',
+ 'Sunrise 🌅 or Sunset 🌇?',
+ 'Books 📚 or Movies 🎬?',
+ 'Night 🌌 or Morning ☀️?'
+];
+const truths=[
+ "What's your biggest dream?",
+ "Which skill do you want to master?",
+ "What makes you feel peaceful?",
+ "What is something you are proud of?",
+ "Which place would you love to visit?",
+ "What inspires you to keep learning?"
+];
+function nextChoice(){
+ document.getElementById('choice').textContent=choices[Math.floor(Math.random()*choices.length)];
+}
+function nextTruth(){
+ document.getElementById('truth').textContent=truths[Math.floor(Math.random()*truths.length)];
+}
+function answerQuiz(){
+ document.getElementById('quizResult').textContent='The answer is: Lotus Garden 🪷';
+}
+</script>
+</body>
+</html>
